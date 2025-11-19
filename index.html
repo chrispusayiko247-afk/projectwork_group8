@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuniWell - Muni University Mental Health Resources</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-image">
+                    <div class="muni-logo">
+                        <!-- Logo image inserted here -->
+                        <img src="photo.jpg" alt="Muni University Logo" class="logo-img">
+                    </div>
+                    <div class="logo-text-content">
+                        <div class="university-name">MUNI UNIVERSITY</div>
+                        <div class="university-motto">Transforming Lives</div>
+                    </div>
+                </div>
+                <div class="app-brand">
+                    <h1>MuniWell</h1>
+                    <p>Mental Health Resources</p>
+                </div>
+            </div>
+            <nav id="main-nav" style="display: none;">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="mood-tracker"><i class="fas fa-smile"></i> Mood Tracker</a></li>
+                    <li><a href="#" class="nav-link" data-page="resources"><i class="fas fa-hand-holding-heart"></i> Resources</a></li>
+                    <li><a href="#" class="nav-link" data-page="help-request"><i class="fas fa-headset"></i> Help Request</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="user-welcome" id="user-welcome">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="welcome-text">Welcome, User!</span>
+                </div>
+                <button id="login-btn" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button id="logout-btn" class="btn btn-outline" style="display: none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="alert-container"></div>
+
+        <section id="welcome-screen" class="welcome-screen">
+            <div class="welcome-hero">
+                <div class="welcome-content">
+                    <div class="welcome-logo">
+                        <div class="muni-logo large">
+                            <!-- Logo image inserted here -->
+                            <img src="photo.jpg" alt="Muni University Logo" class="logo-img large">
+                        </div>
+                        <div class="welcome-brand">
+                            <div class="university-name">MUNI UNIVERSITY</div>
+                            <div class="university-motto">Transforming Lives</div>
+                        </div>
+                    </div>
+                    <h1>Welcome to MuniWell</h1>
+                    <p class="welcome-subtitle">Mental Health Resources for Muni University Students</p>
+                    <p class="welcome-description">
+                        Your mental health matters. Access resources, track your mood, and find support at Muni University. 
+                        Please login to access all features.
+                    </p>
+                    <div class="welcome-features">
+                        <div class="feature-item">
+                            <i class="fas fa-smile"></i>
+                            <span>Mood Tracking</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <span>Resources</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-headset"></i>
+                            <span>Help Request</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure & Private</span>
+                        </div>
+                    </div>
+                    <button id="welcome-login-btn" class="btn btn-accent welcome-login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login to Continue
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div id="app-content" style="display: none;">
+            <section id="home" class="page active">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h2>Your Mental Health Matters</h2>
+                        <p>Access resources, track your mood, and find support at Muni University</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-info-circle"></i> Welcome to MuniWell</h3>
+                    <p>This platform is designed to support the mental health and wellbeing of Muni University students. Explore our features to track your mood, access helpful resources, and request anonymous help.</p>
+                    <p>At Muni University, we believe that mental wellness is essential for academic success and personal growth. Our dedicated team of counselors and mental health professionals are here to support you throughout your university journey.</p>
+                </div>
+                
+                <div class="quick-stats" id="quick-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-smile"></i>
+                        <h4>Mood Tracking</h4>
+                        <p>Track your daily emotions and patterns</p>
+                        <button class="btn btn-primary" onclick="showPage('mood-tracker')">Start Tracking</button>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <h4>Resources</h4>
+                        <p>Access mental health resources</p>
+                        <button class="btn btn-primary" onclick="showPage('resources')">View Resources</button>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-headset"></i>
+                        <h4>Get Help</h4>
+                        <p>Anonymous support available</p>
+                        <button class="btn btn-primary" onclick="showPage('help-request')">Request Help</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rest of your existing sections remain unchanged -->
+            <section id="mood-tracker" class="page">
+                <div class="card">
+                    <h3><i class="fas fa-smile"></i> How are you feeling today?</h3>
+                    <p>Select the emoji that best represents your current mood:</p>
+                    
+                    <div class="mood-options">
+                        <div class="mood-option" data-mood="excellent">
+                            <div class="mood-icon">😄</div>
+                            <div class="mood-label">Excellent</div>
+                        </div>
+                        <div class="mood-option" data-mood="good">
+                            <div class="mood-icon">😊</div>
+                            <div class="mood-label">Good</div>
+                        </div>
+                        <div class="mood-option" data-mood="neutral">
+                            <div class="mood-icon">😐</div>
+                            <div class="mood-label">Neutral</div>
+                        </div>
+                        <div class="mood-option" data-mood="low">
+                            <div class="mood-icon">😔</div>
+                            <div class="mood-label">Low</div>
+                        </div>
+                        <div class="mood-option" data-mood="anxious">
+                            <div class="mood-icon">😰</div>
+                            <div class="mood-label">Anxious</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mood-notes"><i class="fas fa-edit"></i> Additional Notes (Optional):</label>
+                        <textarea id="mood-notes" placeholder="Add any notes about your mood or what's affecting it..."></textarea>
+                    </div>
+                    
+                    <button id="save-mood" class="btn btn-primary"><i class="fas fa-save"></i> Save Mood Entry</button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-history"></i> Your Mood History</h3>
+                    <div id="mood-history">
+                        <p>Your mood entries will appear here.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resources" class="page">
+                <div class="card">
+                    <h3><i class="fas fa-hand-holding-heart"></i> Mental Health Resources</h3>
+                    <p>Below are resources available to Muni University students:</p>
+                    
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <h4><i class="fas fa-user-graduate"></i> University Counseling Services</h4>
+                            <p>Free confidential counseling for all enrolled students.</p>
+                            <div class="resource-contact">
+                                <p><strong><i class="fas fa-map-marker-alt"></i> Location:</strong> Student Services Building, Room 205</p>
+                                <p><strong><i class="fas fa-phone"></i> Phone:</strong> (0471) 432100</p>
+                                <p><strong><i class="fas fa-clock"></i> Hours:</strong> Mon-Fri, 9am-5pm</p>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <h4><i class="fas fa-phone-alt"></i> Crisis Hotline</h4>
+                            <p>24/7 support for anyone in suicidal crisis or emotional distress.</p>
+                            <div class="resource-contact">
+                                <p><strong><i class="fas fa-phone"></i> Phone:</strong> 0800 110 110 (Toll-free)</p>
+                                <p><strong><i class="fas fa-comment"></i> Text:</strong> MUNI to 8200</p>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <h4><i class="fas fa-clinic-medical"></i> Health & Wellness Center</h4>
+                            <p>Medical services including mental health medication management.</p>
+                            <div class="resource-contact">
+                                <p><strong><i class="fas fa-map-marker-alt"></i> Location:</strong> Campus Health Building</p>
+                                <p><strong><i class="fas fa-phone"></i> Phone:</strong> (0471) 432101</p>
+                            </div>
+                        </div>
+
+                        <div class="resource-item">
+                            <h4><i class="fas fa-users"></i> Peer Support Group</h4>
+                            <p>Student-led support group for sharing experiences and coping strategies.</p>
+                            <div class="resource-contact">
+                                <p><strong><i class="fas fa-calendar"></i> Meeting:</strong> Tuesdays, 6pm</p>
+                                <p><strong><i class="fas fa-map-marker-alt"></i> Location:</strong> Student Union, Room 104</p>
+                            </div>
+                        </div>
+
+                        <div class="resource-item">
+                            <h4><i class="fas fa-book-open"></i> Academic Support Services</h4>
+                            <p>Help with academic stress, time management, and study skills.</p>
+                            <div class="resource-contact">
+                                <p><strong><i class="fas fa-map-marker-alt"></i> Location:</strong> Library, 2nd Floor</p>
+                                <p><strong><i class="fas fa-phone"></i> Phone:</strong> (0471) 432102</p>
+                            </div>
+                        </div>
+
+                        <div class="resource-item">
+                            <h4><i class="fas fa-laptop-medical"></i> Online Therapy Platform</h4>
+                            <p>Virtual therapy sessions and self-guided mental health resources.</p>
+                            <div class="resource-contact">
+                                <p><strong><i class="fas fa-globe"></i> Website:</strong> muni.ac.ug/wellness</p>
+                                <p><strong><i class="fas fa-key"></i> Access:</strong> Free with student ID</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="help-request" class="page">
+                <div class="card">
+                    <h3><i class="fas fa-headset"></i> Anonymous Help Request</h3>
+                    <p>If you're struggling and need support but aren't ready to talk openly, you can submit an anonymous request here. A counselor will reach out through your preferred contact method.</p>
+                    
+                    <form id="help-form">
+                        <div class="form-group">
+                            <label for="concern-type"><i class="fas fa-tag"></i> Type of Concern:</label>
+                            <select id="concern-type" required>
+                                <option value="">Select a category</option>
+                                <option value="anxiety">Anxiety/Stress</option>
+                                <option value="depression">Depression</option>
+                                <option value="academic">Academic Pressure</option>
+                                <option value="relationships">Relationship Issues</option>
+                                <option value="family">Family Issues</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="help-message"><i class="fas fa-comment-dots"></i> Describe what you're experiencing:</label>
+                            <textarea id="help-message" placeholder="Please share as much as you're comfortable with..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-preference"><i class="fas fa-address-book"></i> Preferred Contact Method:</label>
+                            <select id="contact-preference">
+                                <option value="none">No contact needed</option>
+                                <option value="email">University Email</option>
+                                <option value="phone">Phone Call</option>
+                                <option value="text">Text Message</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="contact-info-group" style="display: none;">
+                            <label for="contact-info"><i class="fas fa-envelope"></i> Contact Information:</label>
+                            <input type="text" id="contact-info" placeholder="Enter your email or phone number">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Submit Anonymously</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Login to MuniWell</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="login">Login</div>
+                <div class="tab" data-tab="register">Register</div>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email"><i class="fas fa-envelope"></i> University Email:</label>
+                    <input type="email" id="login-email" placeholder="student@muni.ac.ug" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password"><i class="fas fa-lock"></i> Password:</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required minlength="6">
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+
+                <div class="auth-links">
+                    <a href="#" id="forgot-password">Forgot Password?</a>
+                </div>
+            </form>
+            
+            <form id="register-form" style="display: none;">
+                <div class="form-group">
+                    <label for="register-name"><i class="fas fa-user"></i> Full Name:</label>
+                    <input type="text" id="register-name" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-email"><i class="fas fa-envelope"></i> University Email:</label>
+                    <input type="email" id="register-email" placeholder="student@muni.ac.ug" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password"><i class="fas fa-lock"></i> Password:</label>
+                    <input type="password" id="register-password" placeholder="Create a password (min. 6 characters)" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-confirm"><i class="fas fa-lock"></i> Confirm Password:</label>
+                    <input type="password" id="register-confirm" placeholder="Confirm your password" required minlength="6">
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer id="main-footer" style="display: none;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="muni-logo small">
+                            <!-- Logo image inserted here -->
+                            <img src="photo.jpg" alt="Muni University Logo" class="logo-img small">
+                        </div>
+                        <div class="footer-brand">
+                            <h3>MuniWell</h3>
+                            <p>Mental Health Resources for Muni University Students</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Muni University, Arua, Uganda</p>
+                    <p><i class="fas fa-phone"></i> (0471) 432100</p>
+                    <p><i class="fas fa-envelope"></i> wellness@muni.ac.ug</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="https://muni.ac.ug" target="_blank">Muni University Website</a>
+                    <a href="#">Student Portal</a>
+                    <a href="#">Academic Calendar</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Muni University - Mental Health Resource App. This is a student project for ITM1131 - Web Application Development.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
